@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV PKL – Muhammad Syaffix Immanuar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f0ede8;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 48px 20px 60px;
+}
+
+.card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 2px 40px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+  animation: rise 0.6s cubic-bezier(.4,0,.2,1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── TOP STRIPE ── */
+.stripe {
+  height: 5px;
+  background: linear-gradient(90deg, #2d6a4f, #52b788, #95d5b2);
+}
+
+/* ── HEADER ── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 28px;
+  padding: 40px 44px 32px;
+  border-bottom: 1px solid #f0ede8;
+}
+
+.header-name {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin-bottom: 8px;
+}
+.header-name span {
+  color: #2d6a4f;
+  font-style: italic;
+}
+
+.header-role {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+  margin-top: 10px;
+}
+
+.header-school {
+  font-size: 13px;
+  color: #555;
+  margin-top: 4px;
+  font-weight: 300;
+}
+
+/* Photo */
+.photo-box {
+  width: 110px;
+  height: 130px;
+  background: #f0ede8;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #ccc;
+  flex-shrink: 0;
+}
+.photo-box svg { opacity: 0.35; }
+.photo-box span {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+/* ── CONTACT BAR ── */
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  background: #f8f7f5;
+  border-bottom: 1px solid #ede9e3;
+}
+.ci {
+  flex: 1 1 120px;
+  padding: 13px 20px;
+  border-right: 1px solid #ede9e3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ci:first-child { padding-left: 44px; }
+.ci:last-child { border-right: none; }
+.ci-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2d6a4f;
+}
+.ci-val {
+  font-size: 12px;
+  color: #333;
+  font-weight: 400;
+}
+.ci-val a { color: inherit; text-decoration: none; }
+
+/* ── BODY ── */
+.body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: #faf9f7;
+  border-right: 1px solid #ede9e3;
+  padding: 32px 24px;
+}
+
+/* ── MAIN ── */
+.main {
+  padding: 32px 36px;
+}
+
+/* ── SECTION ── */
+.sec { margin-bottom: 28px; }
+.sec:last-child { margin-bottom: 0; }
+
+.sec-title {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2d6a4f;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8e4de;
+}
+
+/* Data list */
+.dlist { list-style: none; }
+.dlist li {
+  margin-bottom: 10px;
+}
+.dl-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 2px;
+}
+.dl-val {
+  font-size: 12.5px;
+  color: #222;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Skill bars */
+.skill { margin-bottom: 13px; }
+.skill-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.skill-name { font-size: 12px; color: #333; font-weight: 400; }
+.skill-pct  { font-size: 10px; color: #2d6a4f; font-weight: 500; }
+.skill-bar  { height: 3px; background: #ede9e3; border-radius: 99px; }
+.skill-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #52b788, #2d6a4f); }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #eef7f2;
+  color: #2d6a4f;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.tag.gray {
+  background: #f0ede8;
+  color: #666;
+}
+
+/* Profile */
+.profil {
+  font-family: 'Fraunces', serif;
+  font-size: 14.5px;
+  font-style: italic;
+  font-weight: 300;
+  color: #444;
+  line-height: 1.85;
+  border-left: 3px solid #52b788;
+  padding-left: 16px;
+}
+
+/* Timeline */
+.tl { position: relative; padding-left: 20px; }
+.tl::before {
+  content: '';
+  position: absolute;
+  left: 5px; top: 6px; bottom: 0;
+  width: 1px;
+  background: #e8e4de;
+}
+.tl-item { position: relative; margin-bottom: 20px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -16px; top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 2px solid #52b788;
+  background: #fff;
+}
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.tl-name {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #111;
+}
+.tl-date {
+  font-size: 10px;
+  font-weight: 500;
+  color: #2d6a4f;
+  white-space: nowrap;
+  background: #eef7f2;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.tl-sub {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 6px;
+  font-style: italic;
+}
+.tl-bullets { list-style: none; }
+.tl-bullets li {
+  font-size: 12.5px;
+  color: #555;
+  font-weight: 300;
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 3px;
+  line-height: 1.6;
+}
+.tl-bullets li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: #52b788;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+/* Tujuan */
+.tujuan {
+  background: #f0faf5;
+  border-radius: 3px;
+  padding: 20px 22px;
+  border: 1px solid #c9e8d8;
+}
+.tujuan p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #2d4a3e;
+  font-weight: 300;
+}
+
+/* Footer */
+.footer {
+  padding: 20px 44px;
+  border-top: 1px solid #ede9e3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #faf9f7;
+}
+.footer-sig {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #888;
+  line-height: 2.2;
+}
+.footer-sig strong {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  color: #222;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+.footer-date {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .card { box-shadow: none; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="stripe"></div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="header-name">Muhammad<br><span>Syaffix</span> Immanuar</div>
+      <div class="header-role">Siswa PKL · Rekayasa Perangkat Lunak</div>
+      <div class="header-school">SMK Negeri 1 Sanden</div>
+    </div>
+    <div class="photo-box">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="1.2">
+        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      <span>Foto 3×4</span>
+    </div>
+  </div>
+
+  <!-- CONTACT BAR -->
+  <div class="contact-bar">
+    <div class="ci">
+      <span class="ci-label">No. HP</span>
+      <span class="ci-val">088228653320</span>
+    </div>
+    <div class="ci">
+      <span class="ci-label">Email</span>
+      <span class="ci-val">imanuarsapek@gmail.com</span>
+    </div>
+    <div class="ci">
+      <span class="ci-label">Lokasi</span>
+      <span class="ci-val">Galur, Kulon Progo</span>
+    </div>
+    <div class="ci">
+      <span class="ci-label">GitHub</span>
+      <span class="ci-val">github.com/username</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sec">
+        <div class="sec-title">Data Diri</div>
+        <ul class="dlist">
+          <li>
+            <div class="dl-label">Nama Lengkap</div>
+            <div class="dl-val">Muhammad Syaffix Immanuar</div>
+          </li>
+          <li>
+            <div class="dl-label">TTL</div>
+            <div class="dl-val">Kulon Progo, 16 Juni 2009</div>
+          </li>
+          <li>
+            <div class="dl-label">Jenis Kelamin</div>
+            <div class="dl-val">Laki-laki</div>
+          </li>
+          <li>
+            <div class="dl-label">Agama</div>
+            <div class="dl-val">Islam</div>
+          </li>
+          <li>
+            <div class="dl-label">Alamat</div>
+            <div class="dl-val">Bedoyo, Karang Sewu, Galur, Kulon Progo</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Kemampuan</div>
+        <div class="skill">
+          <div class="skill-row"><span class="skill-name">HTML & CSS</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><span class="skill-name">MySQL / MariaDB</span><span class="skill-pct">70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><span class="skill-name">PHP</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><span class="skill-name">Pemrograman Dasar</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Tools</div>
+        <div class="tags">
+          <span class="tag">VS Code</span>
+          <span class="tag">XAMPP</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Canva</span>
+          <span class="tag gray">Ms. Office</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Soft Skills</div>
+        <div class="tags">
+          <span class="tag gray">Kerja Tim</span>
+          <span class="tag gray">Komunikasi</span>
+          <span class="tag gray">Teliti</span>
+          <span class="tag gray">Adaptif</span>
+          <span class="tag gray">Disiplin</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <div class="sec">
+        <div class="sec-title">Profil</div>
+        <p class="profil">
+          Siswa SMK Negeri 1 Sanden jurusan RPL yang antusias dan bersemangat dalam bidang teknologi.
+          Memiliki dasar yang baik dalam pemrograman web dan pengolahan database, serta siap
+          berkontribusi aktif dalam kegiatan PKL di lingkungan industri nyata.
+        </p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Pendidikan</div>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-head">
+              <span class="tl-name">SMK Negeri 1 Sanden</span>
+              <span class="tl-date">2024 – Sekarang</span>
+            </div>
+            <div class="tl-sub">Rekayasa Perangkat Lunak (RPL) · Bantul, D.I. Yogyakarta</div>
+            <ul class="tl-bullets">
+              <li>Mempelajari pengembangan web, basis data, dan pemrograman</li>
+              <li>Aktif mengikuti praktikum dan proyek aplikasi sekolah</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-head">
+              <span class="tl-name">SMP Muhammadiyah 1 Lendah</span>
+              <span class="tl-date">2021 – 2024</span>
+            </div>
+            <div class="tl-sub">Kulon Progo, D.I. Yogyakarta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Pengalaman</div>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-head">
+              <span class="tl-name">Membuat Database Sederhana</span>
+              <span class="tl-date">2024</span>
+            </div>
+            <div class="tl-sub">Praktik Sekolah · MariaDB / MySQL</div>
+            <ul class="tl-bullets">
+              <li>Membuat dan mengelola database menggunakan MariaDB</li>
+              <li>Berlatih operasi CRUD dan relasi antar tabel</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-head">
+              <span class="tl-name">Membuat Website Sederhana</span>
+              <span class="tl-date">2024</span>
+            </div>
+            <div class="tl-sub">Praktik Sekolah · HTML, CSS</div>
+            <ul class="tl-bullets">
+              <li>Membangun halaman web statis dengan HTML dan CSS dasar</li>
+              <li>Menerapkan prinsip tata letak antarmuka yang rapi</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-head">
+              <span class="tl-name">Membuat Game Sederhana</span>
+              <span class="tl-date">2024</span>
+            </div>
+            <div class="tl-sub">Proyek Individu · JavaScript</div>
+            <ul class="tl-bullets">
+              <li>Mengembangkan game berbasis browser dengan logika JavaScript</li>
+              <li>Melatih kemampuan berpikir algoritmik dan pemecahan masalah</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title">Tujuan PKL</div>
+        <div class="tujuan">
+          <p>
+            Ingin mendapatkan pengalaman kerja nyata, meningkatkan keterampilan di bidang IT,
+            serta belajar bekerja dalam tim dan lingkungan profesional. Saya berharap dapat
+            menerapkan ilmu yang telah dipelajari dan memberikan kontribusi terbaik bagi
+            perusahaan tempat PKL.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-sig">
+      Hormat saya,<br><br>
+      <strong>Muhammad Syaffix Immanuar</strong>
+    </div>
